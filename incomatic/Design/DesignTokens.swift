@@ -44,7 +44,12 @@ extension Color {
     // text
     static let incText            = adaptive(UIColor(rgb: 0x1F2A2A), UIColor(rgb: 0xFFFFFF))
     static let incTextDim         = adaptive(UIColor(rgb: 0x5A6868), UIColor(rgb: 0xEBEBF5, alpha: 0.60))
-    static let incTextMute        = adaptive(UIColor(rgb: 0x94A09E), UIColor(rgb: 0xEBEBF5, alpha: 0.42))
+    // WCAG AA body text (4.5:1) against the worst-case surface it is drawn on:
+    // incBg (#F5F1EA) on light, incSurfaceWarm (#242426) on dark once the alpha
+    // composites. The old 0x94A09E / 0.42 pair measured 2.40 and 3.51. Both
+    // values sit as close to the old grey-green as 4.5:1 allows — don't lighten
+    // either one without re-running DesignTokenContrastTests.
+    static let incTextMute        = adaptive(UIColor(rgb: 0x676F6E), UIColor(rgb: 0xEBEBF5, alpha: 0.52))
     // accent — sage (brightened on dark for contrast)
     static let incSage            = adaptive(UIColor(rgb: 0x5F8C7C), UIColor(rgb: 0x7FB29F))
     static let incSageDeep        = adaptive(UIColor(rgb: 0x3F6B5C), UIColor(rgb: 0xA6D8C5))
