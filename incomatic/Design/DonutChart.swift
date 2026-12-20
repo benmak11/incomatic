@@ -43,15 +43,19 @@ struct DonutChart: View {
                 }
                 VStack(spacing: 4) {
                     Text(centerLabel.uppercased())
-                        .font(.system(size: 10.5, weight: .bold))
-                        .foregroundColor(.incTextMute).kerning(0.6)
+                        .incLabelStyle()
+                        .foregroundColor(.incTextMute)
                     Text(centerValue)
-                        .font(.system(size: 22, weight: .bold))
+                        .font(.incFigure)
                         .foregroundColor(.incText)
                         .lineLimit(1).minimumScaleFactor(0.6)
                         .kerning(-0.5)
                 }
                 .frame(maxWidth: size * 0.6)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(centerLabel), \(centerValue)")
+                // The ring is a fixed square, so its centre cannot grow with type.
+                .incMaxTypeSize(.xxLarge)
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
