@@ -20,6 +20,28 @@
 import SwiftUI
 import WidgetKit
 
+// MARK: - Rendering mode
+
+extension WidgetRenderingMode {
+
+    var isFullColor: Bool { self == .fullColor }
+
+    /// The colour to ink `color` with in this mode. Three modes, three inks:
+    /// accented renders as a template, discarding hue and keeping alpha, so the
+    /// adaptive text token is right; vibrant desaturates and maps *luminance*
+    /// to prominence, so a near-black ink would fade out in light appearance.
+    /// Vibrant therefore gets explicit white, per Apple's "supply light
+    /// content" guidance, rather than the adaptive token.
+    ///
+    /// - Parameter prominence: alpha for the flattened ink. Hierarchy has to
+    ///   come from alpha once hue is gone. Not applied in full colour.
+    func ink(_ color: Color, prominence: Double = 1) -> Color {
+        guard !isFullColor else { return color }
+        let base: Color = self == .vibrant ? .white : .incText
+        return prominence < 1 ? base.opacity(prominence) : base
+    }
+}
+
 // MARK: - Timeline
 
 struct PaydayEntry: TimelineEntry {
@@ -83,6 +105,7 @@ struct PaydayProvider: TimelineProvider {
 /// Days as the hero, amount as support. Days is what changes daily, and so what
 /// is worth glancing at.
 struct PaydaySmallView: View {
+    @Environment(\.widgetRenderingMode) private var renderingMode
     let entry: PaydayEntry
 
     var body: some View {
@@ -100,26 +123,30 @@ struct PaydaySmallView: View {
                 Spacer()
                 PaydayRing(size: 26,
                            stroke: 3.5,
-                           progress: PaydayCalculator.periodProgress(info, frequency: entry.frequency)) {
+                           progress: PaydayCalculator.periodProgress(info, frequency: entry.frequency),
+                           color: renderingMode.ink(.incSage),
+                           track: renderingMode.ink(.incTrack, prominence: 0.25)) {
                     EmptyView()
                 }
+                .widgetAccentable()
             }
             Spacer(minLength: 0)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text("\(info.approximate ? "~" : "")\(info.daysAway)")
                     .font(.system(size: 40, weight: .medium, design: .serif))
-                    .foregroundColor(.incText)
+                    .foregroundColor(renderingMode.ink(.incText))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
+                    .widgetAccentable()
                 Text(info.daysAway == 1 ? "day" : "days")
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(.incTextDim)
+                    .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
             }
             Text(info.hasNet
                  ? "\(WidgetMoney.short(info.net)) on \(PaydayFormat.date(info.date, weekday: false))"
                  : "on \(PaydayFormat.date(info.date, weekday: false))")
                 .font(.system(size: 11.5))
-                .foregroundColor(.incTextDim)
+                .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .padding(.top, 3)
@@ -130,19 +157,18 @@ struct PaydaySmallView: View {
 
     private func paid(_ info: PaydayInfo) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("PAID TODAY")
-                .font(.system(size: 10, weight: .heavy))
-                .tracking(0.8)
-                .foregroundColor(.white.opacity(0.95))
+            PaidBadge(ink: renderingMode.ink(.white))
+                .widgetAccentable()
             Spacer(minLength: 0)
             Text(info.hasNet ? WidgetMoney.short(info.net) : "Today")
                 .font(.system(size: 26, weight: .medium, design: .serif))
-                .foregroundColor(.white)
+                .foregroundColor(renderingMode.ink(.white))
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
+                .widgetAccentable()
             Text("Next in \(nextGap) days")
                 .font(.system(size: 11.5))
-                .foregroundColor(.white.opacity(0.95))
+                .foregroundColor(renderingMode.ink(.white.opacity(0.95), prominence: 0.7))
                 .padding(.top, 3)
         }
         .accessibilityElement(children: .ignore)
@@ -157,10 +183,11 @@ struct PaydaySmallView: View {
             Spacer(minLength: 0)
             Text("Set your payday")
                 .font(.system(size: 14, weight: .bold))
-                .foregroundColor(.incText)
+                .foregroundColor(renderingMode.ink(.incText))
+                .widgetAccentable()
             Text("Tap to add it. Takes one tap.")
                 .font(.system(size: 11.5))
-                .foregroundColor(.incTextDim)
+                .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
                 .padding(.top, 4)
         }
         .accessibilityElement(children: .ignore)
@@ -187,6 +214,7 @@ struct PaydaySmallView: View {
 /// Room for the sequence, which is the thing a countdown alone cannot show:
 /// this paycheck and the two after it.
 struct PaydayMediumView: View {
+    @Environment(\.widgetRenderingMode) private var renderingMode
     let entry: PaydayEntry
 
     var body: some View {
@@ -208,30 +236,30 @@ struct PaydayMediumView: View {
             WidgetMark(showLabel: true)
             Spacer(minLength: 0)
             if info.justPaid {
-                Text("PAID TODAY")
-                    .font(.system(size: 10, weight: .heavy))
-                    .tracking(0.8)
-                    .foregroundColor(.incSageDeep)
+                PaidBadge(ink: renderingMode.ink(.incSageDeep))
+                    .widgetAccentable()
                 Text(info.hasNet ? WidgetMoney.short(info.net) : "Today")
                     .font(.system(size: 30, weight: .medium, design: .serif))
-                    .foregroundColor(.incText)
+                    .foregroundColor(renderingMode.ink(.incText))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                     .padding(.top, 3)
+                    .widgetAccentable()
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text("\(info.approximate ? "~" : "")\(info.daysAway)")
                         .font(.system(size: 38, weight: .medium, design: .serif))
-                        .foregroundColor(.incText)
+                        .foregroundColor(renderingMode.ink(.incText))
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
+                        .widgetAccentable()
                     Text(info.daysAway == 1 ? "day" : "days")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundColor(.incTextDim)
+                        .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
                 }
                 Text("until \(PaydayFormat.date(info.date, weekday: false))")
                     .font(.system(size: 11.5))
-                    .foregroundColor(.incTextDim)
+                    .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
                     .lineLimit(1)
                     .padding(.top, 3)
             }
@@ -244,27 +272,32 @@ struct PaydayMediumView: View {
             Text("NEXT THREE")
                 .font(.system(size: 9.5, weight: .heavy))
                 .tracking(0.7)
-                .foregroundColor(.incTextDim)
+                .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
             ForEach(Array(upcoming(info).enumerated()), id: \.offset) { index, date in
                 HStack {
                     Text(PaydayFormat.date(date, weekday: false))
                         .font(.system(size: 12.5, weight: index == 0 ? .bold : .medium))
-                        .foregroundColor(index == 0 ? .incText : .incTextDim)
+                        .foregroundColor(index == 0
+                                         ? renderingMode.ink(.incText)
+                                         : renderingMode.ink(.incTextDim, prominence: 0.7))
                     if info.hasNet {
                         Spacer(minLength: 4)
                         Text(WidgetMoney.short(info.net))
                             .font(.system(size: 12.5, weight: .semibold))
-                            .foregroundColor(index == 0 ? .incSageDeep : .incTextDim)
+                            .foregroundColor(index == 0
+                                             ? renderingMode.ink(.incSageDeep)
+                                             : renderingMode.ink(.incTextDim, prominence: 0.7))
                             .monospacedDigit()
                     }
                 }
+                .widgetAccentable(index == 0)
             }
             if let stamp = entry.netCalculatedAt {
                 // The honest caveat: the figure is whatever the app last worked
                 // out, not a live recalculation.
                 Text("Figure from \(PaydayFormat.date(stamp, weekday: false))")
                     .font(.system(size: 9))
-                    .foregroundColor(.incTextMute)
+                    .foregroundColor(renderingMode.ink(.incTextMute, prominence: 0.55))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -289,21 +322,27 @@ struct PaydayMediumView: View {
 
     private var empty: some View {
         HStack(spacing: 16) {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.incSageBg)
-                .frame(width: 52, height: 52)
-                .overlay(
-                    Image(systemName: "calendar")
-                        .font(.system(size: 22, weight: .medium))
-                        .foregroundColor(.incSage)
-                )
+            ZStack {
+                if renderingMode.isFullColor {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.incSageBg)
+                } else {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(renderingMode.ink(.incText, prominence: 0.4), lineWidth: 1.2)
+                }
+                Image(systemName: "calendar")
+                    .font(.system(size: 22, weight: .medium))
+                    .foregroundColor(renderingMode.ink(.incSage))
+            }
+            .frame(width: 52, height: 52)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Add your payday")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.incText)
+                    .foregroundColor(renderingMode.ink(.incText))
+                    .widgetAccentable()
                 Text("Incomatic will count down to it here. Tap to set it in the app.")
                     .font(.system(size: 12.5))
-                    .foregroundColor(.incTextDim)
+                    .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -408,24 +447,51 @@ struct PaydayInlineView: View {
 // MARK: - Shared bits
 
 struct WidgetMark: View {
+    @Environment(\.widgetRenderingMode) private var renderingMode
     var showLabel = false
+
     var body: some View {
         HStack(spacing: 6) {
-            Circle()
-                .fill(Color.incSageFill)
-                .frame(width: 18, height: 18)
-                .overlay(
-                    Text("i")
-                        .font(.system(size: 10, weight: .bold, design: .serif))
-                        .italic()
-                        .foregroundColor(.white)
-                )
+            ZStack {
+                // A filled disc under a white glyph collapses into one solid dot
+                // when colour is flattened, so outline the disc instead.
+                if renderingMode.isFullColor {
+                    Circle().fill(Color.incSageFill)
+                } else {
+                    Circle().strokeBorder(renderingMode.ink(.incText), lineWidth: 1.2)
+                }
+                Text("i")
+                    .font(.system(size: 10, weight: .bold, design: .serif))
+                    .italic()
+                    .foregroundColor(renderingMode.ink(.white))
+            }
+            .frame(width: 18, height: 18)
             if showLabel {
                 Text("incomatic")
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(.incTextDim)
+                    .foregroundColor(renderingMode.ink(.incTextDim, prominence: 0.7))
             }
         }
+    }
+}
+
+/// Stroked glyph, not filled: `checkmark.circle.fill` draws the check as
+/// transparency, which at 9.5pt is 2-3px and blobs into a plain dot.
+struct PaidBadge: View {
+    var ink: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "checkmark.circle")
+                .font(.system(size: 9.5, weight: .bold))
+            Text("PAID TODAY")
+                .font(.system(size: 10, weight: .heavy))
+                .tracking(0.8)
+        }
+        .foregroundColor(ink)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .overlay(Capsule().stroke(ink.opacity(0.6), lineWidth: 1))
     }
 }
 
@@ -464,6 +530,7 @@ struct PaydayWidget: Widget {
 
 struct PaydayWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
     let entry: PaydayEntry
 
     /// Applied in exactly one place. `containerBackground` does not compose:
@@ -471,9 +538,10 @@ struct PaydayWidgetEntryView: View {
     /// which silently cost the just-paid state its sage fill.
     private var systemBackground: Color {
         let paid = entry.info?.justPaid ?? false
-        // Only the small size inverts on payday. The medium keeps its surface,
-        // because its right-hand column of upcoming dates needs the contrast.
-        return (paid && family == .systemSmall) ? .incSageFill : .incSurface
+        // Only the small size inverts, and only in full colour: the flattened
+        // modes would discard the fill the white content is drawn against.
+        let inverts = paid && family == .systemSmall && renderingMode.isFullColor
+        return inverts ? .incSageFill : .incSurface
     }
 
     var body: some View {
@@ -503,3 +571,47 @@ struct IncomaticWidgetBundle: WidgetBundle {
         PaydayWidget()
     }
 }
+
+// MARK: - Previews
+
+#if DEBUG
+private extension PaydayEntry {
+    static func sample(daysAway: Int = 6, justPaid: Bool = false, net: Double = 2184) -> PaydayEntry {
+        let payday = Calendar.current.date(byAdding: .day, value: daysAway, to: Date()) ?? Date()
+        return PaydayEntry(
+            date: Date(),
+            info: PaydayInfo(approximate: false,
+                             date: payday,
+                             rawDate: payday,
+                             shifted: false,
+                             shiftedFrom: nil,
+                             daysAway: daysAway,
+                             net: net,
+                             justPaid: justPaid),
+            netCalculatedAt: Date(),
+            frequency: .biweekly
+        )
+    }
+}
+
+// Previewing the Widget rather than the entry view is what gives the canvas its
+// rendering-mode control; the host does the flattening, not SwiftUI reacting to
+// the environment key.
+#Preview("Small · counting", as: .systemSmall) {
+    PaydayWidget()
+} timeline: {
+    PaydayEntry.sample()
+}
+
+#Preview("Small · paid", as: .systemSmall) {
+    PaydayWidget()
+} timeline: {
+    PaydayEntry.sample(daysAway: 0, justPaid: true)
+}
+
+#Preview("Medium · paid", as: .systemMedium) {
+    PaydayWidget()
+} timeline: {
+    PaydayEntry.sample(daysAway: 0, justPaid: true)
+}
+#endif
