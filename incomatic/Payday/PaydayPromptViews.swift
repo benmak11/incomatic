@@ -55,7 +55,7 @@ struct NotifPrimingSheet: View {
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 15)
-                        .background(Color.incSage)
+                        .background(Color.incSageFill)
                         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -93,7 +93,7 @@ struct NotificationPreview: View {
     var body: some View {
         HStack(spacing: 11) {
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(Color.incSage)
+                .fill(Color.incSageFill)
                 .frame(width: 38, height: 38)
                 .overlay(
                     Text("i")
@@ -192,7 +192,7 @@ struct ExistingUserBanner: View {
                         .foregroundColor(.white)
                         .padding(.vertical, 11)
                         .padding(.horizontal, 16)
-                        .background(Color.incSage)
+                        .background(Color.incSageFill)
                         .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -234,7 +234,7 @@ struct PaydayWidgetPreview: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Circle()
-                    .fill(Color.incSage)
+                    .fill(Color.incSageFill)
                     .frame(width: 14, height: 14)
                     .overlay(
                         Text("i")

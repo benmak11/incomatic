@@ -55,7 +55,7 @@ struct VestTimelineView: View {
             if isCurrent {
                 Text("Counts toward your \(String(AppConfig.taxYear)) paycheck")
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
                     .padding(.leading, 18)
             }
         }

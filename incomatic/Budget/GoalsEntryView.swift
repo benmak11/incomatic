@@ -117,7 +117,7 @@ struct GoalsEntryView: View {
                     .foregroundColor(.white)
                     .padding(.horizontal, 22)
                     .padding(.vertical, 13)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSage))
+                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSageFill))
             }
             .padding(.top, 8)
         }

@@ -113,7 +113,7 @@ struct YearlyOutlookView: View {
                         } label: {
                             Text("+\(entries.count - Self.visibleYearCap) more years")
                                 .font(.system(size: 12.5, weight: .semibold))
-                                .foregroundColor(.incSage)
+                                .foregroundColor(.incSageDeep)
                         }
                         .buttonStyle(.plain)
                         .padding(.top, 8)

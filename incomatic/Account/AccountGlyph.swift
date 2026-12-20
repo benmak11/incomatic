@@ -30,7 +30,7 @@ struct AccountGlyph: View {
         Button(action: action) {
             ZStack {
                 if signedIn, let user {
-                    Circle().fill(Color.incSage)
+                    Circle().fill(Color.incSageFill)
                     Text(user.initials)
                         .font(.system(size: 13, weight: .bold))
                         .foregroundColor(.white)
@@ -44,7 +44,7 @@ struct AccountGlyph: View {
                 }
             }
             .frame(width: Self.diameter, height: Self.diameter)
-            .shadow(color: signedIn ? Color.incSage.opacity(0.32) : Color.black.opacity(0.04),
+            .shadow(color: signedIn ? Color.incSageFill.opacity(0.32) : Color.black.opacity(0.04),
                     radius: signedIn ? 8 : 2,
                     x: 0,
                     y: signedIn ? 2 : 1)

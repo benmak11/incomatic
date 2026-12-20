@@ -29,7 +29,6 @@ struct EarningsBreakdownView: View {
     /// The payday countdown, injected rather than built here so this view stays
     /// agnostic about the loop and SessionDetailView can omit it entirely.
     var paydayHeader: AnyView?
-    @State private var showPDFAlert = false
 
     // Sage palette donut
     private let takeHomeColor = Color.incSage
@@ -46,6 +45,7 @@ struct EarningsBreakdownView: View {
                 }
                 netPayHero
                 itemizedSummaryCard
+                estimateFootnote
                 if let supplemental = result.supplemental {
                     supplementalCard(supplemental)
                 }
@@ -70,15 +70,6 @@ struct EarningsBreakdownView: View {
             onAtBottomChange(atBottom)
         }
         .reportingScrollDirection(onScrollDirectionChange)
-        .refreshable {
-            // Hook for future GET /v1/calculations/{id}/refresh once implemented.
-            try? await Task.sleep(nanoseconds: 700_000_000)
-        }
-        .alert("Coming Soon", isPresented: $showPDFAlert) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("PDF report download requires some work. It will be unveiled 🔜")
-        }
     }
 
     // ─ Category groupings ────────────────────────────────────
@@ -121,9 +112,6 @@ struct EarningsBreakdownView: View {
                 }
 
                 Text("\(String(format: "%.1f", result.netPay.takeHomePercentage))% of gross is yours per \(result.grossPay.payFrequency) paycheck")
-                    .font(.system(size: 12.5)).foregroundColor(.incTextDim)
-                    .multilineTextAlignment(.center)
-                Text("NOTE: This is just an estimate. Actual take-home pay may vary.")
                     .font(.system(size: 12.5)).foregroundColor(.incTextDim)
                     .multilineTextAlignment(.center)
             }
@@ -193,7 +181,7 @@ struct EarningsBreakdownView: View {
                     Spacer()
                     Text(formatCurrency(supplemental.net))
                         .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(.incSage)
+                        .foregroundColor(.incSageDeep)
                         .monospacedDigit()
                 }
 
@@ -252,6 +240,15 @@ struct EarningsBreakdownView: View {
         .padding(.horizontal, 16)
     }
 
+    private var estimateFootnote: some View {
+        Text("Estimate. Actual take-home may vary.")
+            .font(.system(size: 11.5))
+            .foregroundColor(.incTextMute)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.top, -6)
+    }
+
     private var divider: some View {
         Rectangle().fill(Color.incHairline).frame(height: 1).padding(.vertical, 8)
     }
@@ -285,29 +282,19 @@ struct EarningsBreakdownView: View {
             Spacer()
             Text(formatCurrency(netPay))
                 .font(.system(size: 22, weight: .bold))
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
                 .monospacedDigit()
         }
     }
 
     private var actionButtons: some View {
-        VStack(spacing: 10) {
-            Button(action: { showPDFAlert = true }) {
-                Text("Download PDF report")
-                    .font(.system(size: 14, weight: .semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .foregroundColor(.incText)
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.incHairlineStrong, lineWidth: 1.5))
-            }
-            Button(action: onAdjust) {
-                Text("Adjust parameters")
-                    .font(.system(size: 14, weight: .bold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incBtnSolid))
-                    .foregroundColor(.incBtnSolidText)
-            }
+        Button(action: onAdjust) {
+            Text("Adjust parameters")
+                .font(.system(size: 14, weight: .bold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Color.incBtnSolid))
+                .foregroundColor(.incBtnSolidText)
         }
         .padding(.horizontal, 16)
     }

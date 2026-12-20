@@ -43,7 +43,7 @@ struct GrantDetailView: View {
                 } label: {
                     Text("Edit")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.incSage)
+                        .foregroundColor(.incSageDeep)
                 }
             }
         }

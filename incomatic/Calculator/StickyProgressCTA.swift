@@ -45,7 +45,7 @@ struct StickyProgressCTA: View {
                 Button(action: onCalculate) {
                     Text("Skip to calc")
                         .font(.system(size: 12.5, weight: .bold))
-                        .foregroundColor(canCalculate ? .incSage : .incTextMute)
+                        .foregroundColor(canCalculate ? .incSageDeep : .incTextMute)
                         .padding(.horizontal, 14).padding(.vertical, 12)
                         .overlay(
                             RoundedRectangle(cornerRadius: 14)
@@ -80,10 +80,10 @@ struct StickyProgressCTA: View {
                 .padding(.vertical, 12)
                 .background(
                     RoundedRectangle(cornerRadius: 14)
-                        .fill(isLast && !canCalculate ? Color.incDisabled : Color.incSage)
+                        .fill(isLast && !canCalculate ? Color.incDisabled : Color.incSageFill)
                 )
                 .shadow(
-                    color: (isLast && !canCalculate) ? .clear : Color.incSage.opacity(0.3),
+                    color: (isLast && !canCalculate) ? .clear : Color.incSageFill.opacity(0.3),
                     radius: 8, x: 0, y: 2
                 )
             }

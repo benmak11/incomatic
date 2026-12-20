@@ -9,14 +9,14 @@ on:
 jobs:
   build:
     name: Build and Test
-    runs-on: macos-26
+    runs-on: xcode-27   # Xcode 27 / iOS 27 SDK, required for App Store uploads from April 2027. Not "macos-27" - no such label.
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
     - name: Select Xcode version
-      run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+      run: sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
 
     - name: Show Xcode version
       run: xcodebuild -version
@@ -29,7 +29,7 @@ jobs:
         xcodebuild clean build \
           -scheme incomatic \
           -configuration Debug \
-          -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
           -quiet
 
     # A failing test must fail the job. This previously ended in
@@ -41,5 +41,5 @@ jobs:
         xcodebuild test \
           -scheme incomatic \
           -configuration Debug \
-          -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+          -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
           -quiet

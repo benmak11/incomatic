@@ -53,7 +53,7 @@ struct SessionDetailView: View {
                     Text("History")
                         .font(.system(size: 15.5, weight: .semibold))
                 }
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
             }
             Spacer()
             Button {
@@ -75,7 +75,7 @@ struct SessionDetailView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("SAVED \(summary.savedAtCompact.uppercased()) · \(summary.displaySubtitle.uppercased())")
                 .font(.system(size: 11, weight: .bold))
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
                 .kerning(0.8)
                 .lineLimit(1)
             Text(summary.displayTitle)

@@ -24,7 +24,7 @@ struct OnboardingReviewView: View {
                 VStack(spacing: 6) {
                     Text("PROJECTED TAKE-HOME · PER \(state.payFrequency.displayName.uppercased())")
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(.incSage)
+                        .foregroundColor(.incSageDeep)
                         .kerning(0.8)
                         .multilineTextAlignment(.center)
                     Text(formatCurrency(perPeriod))

@@ -112,7 +112,7 @@ struct PaydayAnchorRevealView: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(draft.isComplete ? Color.incSage : Color.incDisabled)
+                    .background(draft.isComplete ? Color.incSageFill : Color.incDisabled)
                     .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
             }
             .buttonStyle(.plain)

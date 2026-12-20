@@ -22,7 +22,7 @@ enum CalculatorFields {
             if let suffix {
                 Text(suffix)
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
             }
         }
         .padding(.bottom, 6)
@@ -143,10 +143,10 @@ enum CalculatorFields {
             HStack(spacing: 14) {
                 ZStack {
                     Circle()
-                        .strokeBorder(isSelected ? Color.incSage : Color.incHairlineStrong, lineWidth: 2)
+                        .strokeBorder(isSelected ? Color.incSageFill : Color.incHairlineStrong, lineWidth: 2)
                         .frame(width: 22, height: 22)
                     if isSelected {
-                        Circle().fill(Color.incSage).frame(width: 22, height: 22)
+                        Circle().fill(Color.incSageFill).frame(width: 22, height: 22)
                         Image(systemName: "checkmark")
                             .font(.system(size: 11, weight: .heavy))
                             .foregroundColor(.white)

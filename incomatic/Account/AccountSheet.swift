@@ -116,14 +116,14 @@ struct AccountSheet: View {
         VStack(spacing: 0) {
             HStack(alignment: .center, spacing: 14) {
                 ZStack {
-                    Circle().fill(Color.incSage)
+                    Circle().fill(Color.incSageFill)
                     Text(accountManager.currentUser?.initials ?? "?")
                         .font(.system(size: 22, weight: .bold))
                         .foregroundColor(.white)
                         .kerning(0.4)
                 }
                 .frame(width: 60, height: 60)
-                .shadow(color: Color.incSage.opacity(0.32), radius: 14, x: 0, y: 4)
+                .shadow(color: Color.incSageFill.opacity(0.32), radius: 14, x: 0, y: 4)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(accountManager.currentUser?.displayName ?? "Signed in")

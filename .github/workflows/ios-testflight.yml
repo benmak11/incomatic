@@ -20,10 +20,15 @@ concurrency:
 jobs:
   testflight:
     name: Build and upload to TestFlight
-    runs-on: macos-26   # Xcode 26 / iOS 26 SDK; macos-latest still ships Xcode 16.x
+    runs-on: xcode-27   # Xcode 27 / iOS 27 SDK, required for App Store uploads from April 2027. Not "macos-27" - no such label.
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Select Xcode version
+        # Pinned, not defaulted: the image default moves between releases and
+        # the SDK it picks decides whether App Store Connect accepts the build.
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
 
       - name: Show Xcode version
         run: xcodebuild -version
