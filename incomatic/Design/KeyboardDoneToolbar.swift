@@ -28,7 +28,7 @@ private struct KeyboardDoneToolbar: ViewModifier {
                         #selector(UIResponder.resignFirstResponder),
                         to: nil, from: nil, for: nil)
                 }
-                .font(.system(size: 16, weight: .semibold))
+                .font(.incHeading.weight(.semibold))
                 .foregroundStyle(Color.incText)
             }
         }
