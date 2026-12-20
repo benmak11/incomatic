@@ -86,7 +86,7 @@ struct BudgetGoalEditorSheet: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(canSave ? Color.incSage : Color.incDisabled))
+                    .background(RoundedRectangle(cornerRadius: 14).fill(canSave ? Color.incSageFill : Color.incDisabled))
             }
             .disabled(!canSave)
         }

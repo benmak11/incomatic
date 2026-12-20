@@ -77,7 +77,7 @@ struct OnboardingNotebookView: View {
                     .accessibilityLabel("Back")
                 }
                 ZStack {
-                    Circle().fill(Color.incSage).frame(width: 30, height: 30)
+                    Circle().fill(Color.incSageFill).frame(width: 30, height: 30)
                     Text("i")
                         .font(.system(size: 14, weight: .bold, design: .serif))
                         .italic()
@@ -337,7 +337,7 @@ struct OnboardingNotebookView: View {
                 Spacer()
                 Text("\(String(format: "%.1f", value))%")
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
                     .padding(.horizontal, 12).padding(.vertical, 4)
                     .background(Capsule().fill(Color.incSageBg))
             }
@@ -463,7 +463,7 @@ private struct OnboardingFooter: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .foregroundColor(.white)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(disabled ? Color.incDisabled : Color.incSage))
+                    .background(RoundedRectangle(cornerRadius: 14).fill(disabled ? Color.incDisabled : Color.incSageFill))
             }
             .buttonStyle(.plain)
             .disabled(disabled)

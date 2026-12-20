@@ -8,6 +8,9 @@
 //  composited over the real surface tokens, so lightening either value fails
 //  here rather than in review.
 //
+//  The sage pairings below do the same for D-1: white text on `incSageFill`
+//  and sage text on `incSageDeep`.
+//
 
 import SwiftUI
 import UIKit
@@ -132,6 +135,79 @@ final class DesignTokenContrastTests: XCTestCase {
                 "incTextMute on incSageBg over incBg in \(styleName) is "
                 + "\(String(format: "%.2f", ratio)):1, "
                 + "under the \(minimumRatio):1 AA minimum for body text")
+        }
+    }
+
+    // MARK: - Sage (D-1)
+
+    /// `incSage` is deliberately not covered: the fix was to stop painting
+    /// white on it, not to darken an accent 44 files read as a foreground.
+    private let whiteTextAlphas: [Double] = [1.0, 0.95]
+
+    func test_whiteTextMeetsAAOnSageFills() {
+        for (style, styleName) in [(UIUserInterfaceStyle.light, "light mode"),
+                                   (UIUserInterfaceStyle.dark, "dark mode")] {
+            for alpha in whiteTextAlphas {
+                let ratio = contrastRatio(Color.white.opacity(alpha),
+                                          on: .incSageFill,
+                                          style: style)
+                XCTAssertGreaterThanOrEqual(
+                    ratio, minimumRatio,
+                    "white at \(alpha) alpha on incSageFill in \(styleName) is "
+                    + "\(String(format: "%.2f", ratio)):1, "
+                    + "under the \(minimumRatio):1 AA minimum for body text")
+            }
+        }
+    }
+
+    /// Where sage text moved. The swap was aimed at light mode, but the token
+    /// owes AA on every surface in both.
+    func test_incSageDeepMeetsAAInBothModes() {
+        assertMeetsAA(.incSageDeep, named: "incSageDeep", style: .light, styleName: "light mode")
+        assertMeetsAA(.incSageDeep, named: "incSageDeep", style: .dark, styleName: "dark mode")
+    }
+
+    /// The percent chips and the Calculator dock's recalculate pill draw
+    /// `incSageDeep` on an `incSageBg` capsule, which is translucent on dark.
+    func test_incSageDeepMeetsAAOnSageBackground() {
+        for (style, styleName) in [(UIUserInterfaceStyle.light, "light mode"),
+                                   (UIUserInterfaceStyle.dark, "dark mode")] {
+            let ratio = contrastRatio(.incSageDeep,
+                                      onTranslucent: .incSageBg,
+                                      over: .incBg,
+                                      style: style)
+            XCTAssertGreaterThanOrEqual(
+                ratio, minimumRatio,
+                "incSageDeep on incSageBg over incBg in \(styleName) is "
+                + "\(String(format: "%.2f", ratio)):1, "
+                + "under the \(minimumRatio):1 AA minimum for body text")
+        }
+    }
+
+    /// The payday hero's primary button is `Color.white` in both appearances,
+    /// so its label is measured against white in both.
+    func test_sageFillAsLabelOnWhiteMeetsAA() {
+        for (style, styleName) in [(UIUserInterfaceStyle.light, "light mode"),
+                                   (UIUserInterfaceStyle.dark, "dark mode")] {
+            let ratio = contrastRatio(.incSageFill, on: .white, style: style)
+            XCTAssertGreaterThanOrEqual(
+                ratio, minimumRatio,
+                "incSageFill on a white chip in \(styleName) is "
+                + "\(String(format: "%.2f", ratio)):1, "
+                + "under the \(minimumRatio):1 AA minimum for body text")
+        }
+    }
+
+    /// Everything above measures `incSageFill` alone, so a sweep that set it
+    /// equal to `incSage` would put every button back under AA and stay green.
+    func test_sageFillStaysDarkerThanSage() {
+        for (style, styleName) in [(UIUserInterfaceStyle.light, "light mode"),
+                                   (UIUserInterfaceStyle.dark, "dark mode")] {
+            let fill = contrastRatio(.white, on: .incSageFill, style: style)
+            let sage = contrastRatio(.white, on: .incSage, style: style)
+            XCTAssertGreaterThan(fill, sage,
+                                 "incSageFill no longer carries white better than incSage in "
+                                 + "\(styleName) - the fill token stopped doing its job")
         }
     }
 

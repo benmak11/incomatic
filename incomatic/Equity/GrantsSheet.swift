@@ -40,7 +40,7 @@ struct GrantsSheet: View {
                     } label: {
                         Image(systemName: "plus")
                             .font(.system(size: 15, weight: .bold))
-                            .foregroundColor(.incSage)
+                            .foregroundColor(.incSageDeep)
                     }
                     .accessibilityLabel("Add grant")
                 }
@@ -160,7 +160,7 @@ private struct GrantRow: View {
             HStack {
                 Text("Vesting in \(String(AppConfig.taxYear)): \(formatWholeCurrency(vestingThisYear))")
                     .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
                 Spacer()
                 if let next = VestMath.nextVest(for: grant) {
                     Text("Next vest \(next.date.formatted(date: .abbreviated, time: .omitted))")

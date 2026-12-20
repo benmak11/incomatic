@@ -138,7 +138,7 @@ struct EquityCardView: View {
                 } label: {
                     Text("Override amount")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.incSage)
+                        .foregroundColor(.incSageDeep)
                 }
                 .buttonStyle(.plain)
             }

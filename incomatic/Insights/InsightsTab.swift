@@ -160,8 +160,8 @@ struct InsightsTab: View {
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 22).padding(.vertical, 13)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSage))
-                    .shadow(color: Color.incSage.opacity(0.3), radius: 8, x: 0, y: 2)
+                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSageFill))
+                    .shadow(color: Color.incSageFill.opacity(0.3), radius: 8, x: 0, y: 2)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -189,8 +189,8 @@ struct InsightsTab: View {
                     .font(.system(size: 14, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 22).padding(.vertical, 13)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSage))
-                    .shadow(color: Color.incSage.opacity(0.3), radius: 8, x: 0, y: 2)
+                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.incSageFill))
+                    .shadow(color: Color.incSageFill.opacity(0.3), radius: 8, x: 0, y: 2)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

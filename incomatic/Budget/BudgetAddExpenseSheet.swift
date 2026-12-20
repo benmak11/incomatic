@@ -86,7 +86,7 @@ struct BudgetAddExpenseSheet: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(canSave ? Color.incSage : Color.incDisabled))
+                    .background(RoundedRectangle(cornerRadius: 14).fill(canSave ? Color.incSageFill : Color.incDisabled))
             }
             .disabled(!canSave)
         }
@@ -106,7 +106,7 @@ struct BudgetAddExpenseSheet: View {
                 .foregroundColor(cadence == c ? .white : .incText)
                 .padding(.horizontal, 13)
                 .padding(.vertical, 8)
-                .background(Capsule().fill(cadence == c ? Color.incSage : Color.clear))
+                .background(Capsule().fill(cadence == c ? Color.incSageFill : Color.clear))
                 .overlay(Capsule().strokeBorder(cadence == c ? Color.clear : Color.incHairlineStrong, lineWidth: 1.5))
         }
         .buttonStyle(.plain)

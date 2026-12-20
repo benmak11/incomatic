@@ -82,7 +82,7 @@ struct BenefitsSection: View {
             Spacer()
             Text("\(String(format: "%.1f", value))%")
                 .font(.system(size: 13, weight: .bold))
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
                 .padding(.horizontal, 12).padding(.vertical, 4)
                 .background(Capsule().fill(Color.incSageBg))
         }

@@ -133,7 +133,7 @@ struct PaydaySmallView: View {
             Text("PAID TODAY")
                 .font(.system(size: 10, weight: .heavy))
                 .tracking(0.8)
-                .foregroundColor(.white.opacity(0.8))
+                .foregroundColor(.white.opacity(0.95))
             Spacer(minLength: 0)
             Text(info.hasNet ? WidgetMoney.short(info.net) : "Today")
                 .font(.system(size: 26, weight: .medium, design: .serif))
@@ -142,7 +142,7 @@ struct PaydaySmallView: View {
                 .lineLimit(1)
             Text("Next in \(nextGap) days")
                 .font(.system(size: 11.5))
-                .foregroundColor(.white.opacity(0.85))
+                .foregroundColor(.white.opacity(0.95))
                 .padding(.top, 3)
         }
         .accessibilityElement(children: .ignore)
@@ -211,7 +211,7 @@ struct PaydayMediumView: View {
                 Text("PAID TODAY")
                     .font(.system(size: 10, weight: .heavy))
                     .tracking(0.8)
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
                 Text(info.hasNet ? WidgetMoney.short(info.net) : "Today")
                     .font(.system(size: 30, weight: .medium, design: .serif))
                     .foregroundColor(.incText)
@@ -412,7 +412,7 @@ struct WidgetMark: View {
     var body: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(Color.incSage)
+                .fill(Color.incSageFill)
                 .frame(width: 18, height: 18)
                 .overlay(
                     Text("i")
@@ -473,7 +473,7 @@ struct PaydayWidgetEntryView: View {
         let paid = entry.info?.justPaid ?? false
         // Only the small size inverts on payday. The medium keeps its surface,
         // because its right-hand column of upcoming dates needs the contrast.
-        return (paid && family == .systemSmall) ? .incSage : .incSurface
+        return (paid && family == .systemSmall) ? .incSageFill : .incSurface
     }
 
     var body: some View {

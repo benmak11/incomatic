@@ -116,7 +116,7 @@ struct CountdownCard: View {
                 Text(info.daysAway == 1 ? "DAY" : "DAYS")
                     .font(.system(size: 8.5, weight: .heavy))
                     .tracking(0.6)
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
             }
         }
     }
@@ -126,7 +126,7 @@ struct CountdownCard: View {
             Text(info.approximate ? "PAYDAY, ABOUT" : "PAYDAY")
                 .font(.system(size: 10.5, weight: .heavy))
                 .tracking(0.8)
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
             Text(PaydayFormat.date(info.date))
                 .font(.system(size: 16, weight: .bold))
                 .foregroundColor(.incText)
@@ -141,7 +141,7 @@ struct CountdownCard: View {
         Button { onEdit?() } label: {
             Image(systemName: "ellipsis")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(.incSage)
+                .foregroundColor(.incSageDeep)
                 .rotationEffect(.degrees(90))
                 .padding(6)
         }
@@ -183,7 +183,7 @@ private struct CountdownHero: View {
             Text("PAYDAY · \(PaydayFormat.date(info.date, weekday: false).uppercased())")
                 .font(.system(size: 10.5, weight: .heavy))
                 .tracking(0.9)
-                .foregroundColor(.white.opacity(0.75))
+                .foregroundColor(.white.opacity(0.95))
             Text(info.hasNet ? formatCurrency(info.net) : "Payday today")
                 .font(.system(size: 46, weight: .medium, design: .serif))
                 .foregroundColor(.white)
@@ -194,19 +194,20 @@ private struct CountdownHero: View {
                  ? "Landing today. This is your take-home after tax, benefits and 401(k)."
                  : "Run a calculation and the amount lands here next time.")
                 .font(.system(size: 13.5))
-                .foregroundColor(.white.opacity(0.85))
+                .foregroundColor(.white.opacity(0.95))
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
-            HStack(spacing: 8) {
-                heroButton("See the breakdown") { onBreakdown?() }
-                heroButton("Amount was different") { onEdit?() }
+            HStack(spacing: 10) {
+                heroPrimaryButton("See the breakdown") { onBreakdown?() }
+                heroTextButton("Amount was different") { onEdit?() }
+                Spacer(minLength: 0)
             }
             .padding(.top, 18)
         }
         .padding(EdgeInsets(top: 24, leading: 22, bottom: 22, trailing: 22))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            Color.incSage.overlay(alignment: .topTrailing) {
+            Color.incSageFill.overlay(alignment: .topTrailing) {
                 Circle()
                     .fill(Color.white.opacity(0.08))
                     .frame(width: 190, height: 190)
@@ -220,16 +221,33 @@ private struct CountdownHero: View {
                             : "Payday today.")
     }
 
-    private func heroButton(_ title: String, action: @escaping () -> Void) -> some View {
+    /// Labelled `incSageFill`, not `incSageDeep`: the chip is white in both
+    /// appearances, and `incSageDeep` is pale on dark.
+    private func heroPrimaryButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13, weight: .bold))
-                .foregroundColor(.white)
-                .padding(.vertical, 12)
-                .padding(.horizontal, 14)
-                .frame(maxWidth: .infinity)
-                .background(Color.white.opacity(0.18))
+                .foregroundColor(.incSageFill)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
+                .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func heroTextButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 2)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -266,7 +284,7 @@ private struct CountdownEmpty: View {
                     .foregroundColor(.white)
                     .padding(.vertical, 9)
                     .padding(.horizontal, 14)
-                    .background(Color.incSage)
+                    .background(Color.incSageFill)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.plain)

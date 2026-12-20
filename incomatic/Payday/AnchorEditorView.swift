@@ -39,7 +39,7 @@ struct AnchorEditor: View {
             Button(action: toggleVaries) {
                 Text(varies ? "My pay is on a set schedule" : "My pay dates change")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(.incSage)
+                    .foregroundColor(.incSageDeep)
             }
             .buttonStyle(.plain)
         }
@@ -138,7 +138,7 @@ struct AnchorDatePicker: View {
                 .foregroundColor(selected ? .white : (muted ? .incTextMute : .incText))
                 .frame(maxWidth: .infinity)
                 .frame(height: 38)
-                .background(selected ? Color.incSage : Color.clear)
+                .background(selected ? Color.incSageFill : Color.clear)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -213,8 +213,8 @@ struct AnchorDayOfMonth: View {
             HStack(spacing: 10) {
                 ZStack {
                     Circle()
-                        .strokeBorder(active ? Color.incSage : Color.incHairlineStrong, lineWidth: 1.5)
-                        .background(Circle().fill(active ? Color.incSage : .clear))
+                        .strokeBorder(active ? Color.incSageFill : Color.incHairlineStrong, lineWidth: 1.5)
+                        .background(Circle().fill(active ? Color.incSageFill : .clear))
                         .frame(width: 18, height: 18)
                     if active {
                         Image(systemName: "checkmark")
@@ -249,11 +249,11 @@ struct AnchorDayOfMonth: View {
                 .foregroundColor(active ? .white : .incTextDim)
                 .frame(maxWidth: .infinity)
                 .frame(height: 34)
-                .background(active ? Color.incSage : Color.clear)
+                .background(active ? Color.incSageFill : Color.clear)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(active ? Color.incSage : Color.incHairline, lineWidth: 1)
+                        .strokeBorder(active ? Color.incSageFill : Color.incHairline, lineWidth: 1)
                 )
         }
         .buttonStyle(.plain)
@@ -269,11 +269,11 @@ struct AnchorDayOfMonth: View {
                 .foregroundColor(active ? .white : .incTextDim)
                 .frame(maxWidth: .infinity)
                 .frame(height: 34)
-                .background(active ? Color.incSage : Color.clear)
+                .background(active ? Color.incSageFill : Color.clear)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(active ? Color.incSage : Color.incHairline, lineWidth: 1)
+                        .strokeBorder(active ? Color.incSageFill : Color.incHairline, lineWidth: 1)
                 )
         }
         .buttonStyle(.plain)
