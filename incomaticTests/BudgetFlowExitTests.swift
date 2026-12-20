@@ -71,8 +71,11 @@ final class BudgetFlowExitTests: XCTestCase {
                 }
             }
         }
-        XCTAssertGreaterThanOrEqual(minX, 26, "ink starts left of the title inset")
-        XCTAssertLessThanOrEqual(maxX, 56, "ink extends past the 30pt control - something else drew")
+        // maxX stays -1 on a blank render, which would satisfy both bounds.
+        XCTAssertGreaterThanOrEqual(maxX, 0, "nothing drew at all - no way out of the step")
+        // 2pt of slack: antialiased edges rasterize a fraction either side.
+        XCTAssertGreaterThanOrEqual(minX, 24, "ink starts left of the title inset")
+        XCTAssertLessThanOrEqual(maxX, 58, "ink extends past the 30pt control - something else drew")
     }
 
 }
